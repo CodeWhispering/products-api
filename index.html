@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Gôndola: catálogo de produtos com categorias em árvore, preços com histórico, reajuste em lote e planilha." />
+    <meta name="theme-color" content="#151515" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Gôndola — catálogo de produtos</title>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/" aria-label="Gôndola, início"><span class="brand__tag" aria-hidden="true">R$</span>Gôndola</a>
+      <p class="top__stats" id="stats" aria-live="polite"></p>
+      <div class="top__actions">
+        <button type="button" class="btn btn--dark" id="open-bulk">Reajustar preços</button>
+        <button type="button" class="btn btn--dark" id="open-import">Importar</button>
+        <a class="btn btn--dark" id="export" href="/api/export.csv" download>Exportar</a>
+        <button type="button" class="btn btn--tag" id="new-product">+ Produto</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="side" aria-label="Categorias e filtros">
+        <section>
+          <div class="side__head">
+            <h2>Categorias</h2>
+            <button type="button" class="link" id="new-category">+ categoria</button>
+          </div>
+          <nav id="tree" class="tree"></nav>
+          <div class="cat-actions" id="cat-actions" hidden>
+            <button type="button" class="link" id="new-subcategory">+ subcategoria</button>
+            <button type="button" class="link" id="rename-category">renomear</button>
+            <button type="button" class="link link--danger" id="delete-category">excluir</button>
+          </div>
+        </section>
+        <section>
+          <h2>Marcas</h2>
+          <ul class="facet" id="brands"></ul>
+        </section>
+        <section>
+          <h2>Preço</h2>
+          <form class="price-range" id="price-range">
+            <label><span class="visually-hidden">Preço mínimo</span><input id="min-price" inputmode="decimal" placeholder="de R$" /></label>
+            <label><span class="visually-hidden">Preço máximo</span><input id="max-price" inputmode="decimal" placeholder="até R$" /></label>
+            <button type="submit" class="btn btn--small">ok</button>
+          </form>
+          <label class="check"><input type="checkbox" id="on-sale" /> Só em promoção</label>
+          <label class="check"><input type="checkbox" id="only-active" /> Só ativos</label>
+        </section>
+        <section>
+          <h2>Etiquetas</h2>
+          <div class="chips" id="tags"></div>
+        </section>
+      </aside>
+
+      <main class="shelf" id="main">
+        <div class="toolbar">
+          <label class="search">
+            <span class="visually-hidden">Buscar produtos</span>
+            <input id="search" type="search" placeholder="Buscar por nome, SKU, marca ou código de barras" autocomplete="off" />
+          </label>
+          <label class="sort"><span class="visually-hidden">Ordenar</span>
+            <select id="sort">
+              <option value="name">Nome</option>
+              <option value="price_asc">Menor preço</option>
+              <option value="price_desc">Maior preço</option>
+              <option value="newest">Mais novos</option>
+              <option value="sku">SKU</option>
+            </select>
+          </label>
+        </div>
+        <p class="summary" id="summary" aria-live="polite"></p>
+        <ol class="labels" id="products"></ol>
+        <nav class="pager" id="pager" aria-label="Páginas"></nav>
+      </main>
+    </div>
+
+    <aside class="drawer" id="drawer" hidden aria-labelledby="drawer-title"></aside>
+
+    <dialog class="dialog" id="dialog"></dialog>
+    <dialog class="dialog dialog--key" id="key-dialog"></dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
