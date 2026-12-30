@@ -2,7 +2,7 @@
 
 # Gôndola — API de produtos e categorias
 
-[![Testes](https://github.com/NullVulp/products-api/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/products-api/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/products-api/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/products-api/actions/workflows/testes.yml)
 
 API REST de catálogo de produtos em Node.js com SQLite embutido. Organiza categorias em árvore, valida SKU e código de barras (EAN/GTIN), guarda preços em centavos com histórico de cada mudança e faz busca com facetas (marcas, etiquetas, faixa de preço). Também reajusta preços em lote com arredondamento para ",90" e importa e exporta a planilha CSV que o Excel abre.
 
